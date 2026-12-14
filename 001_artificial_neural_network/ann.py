@@ -6,8 +6,7 @@ DEBUG = True
 
 if DEBUG: 
     print('\nLibrary Versions')
-    print(f'Tensor Flow Version - {tf.__version__}')
-    print()
+    print(f'Tensor Flow Version - {tf.__version__}\n')
 
 ################################
 # Phase 1 - Data Preprocessing #
@@ -15,7 +14,7 @@ if DEBUG:
 
 dataset_path = './001_artificial_neural_network/.dataset/Part1_ArtificialNeuralNetwork/Churn_Modelling.csv'
 
-if DEBUG: print(f'Importing dataset {dataset_path}')
+if DEBUG: print(f'\nImporting dataset {dataset_path}\n')
 
 dataset = pd.read_csv(dataset_path)
 
@@ -68,7 +67,7 @@ from sklearn.model_selection import train_test_split
 x_train, x_test, y_train, y_test = train_test_split(x, y, test_size=0.2, random_state=0)
 
 if DEBUG:
-    print('Splitting the dataset into training and test sets')
+    print('\nSplitting the dataset into training and test sets\n')
 
 
 # Feature Scaling
