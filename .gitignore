@@ -30,7 +30,8 @@ venv/
 
 # Local datasets and generated experiment artifacts
 /data/
-/dataset/
+/dataset/*
+!/dataset/Deep Learning A-Z.zip
 /datasets/
 /checkpoints/
 /outputs/
