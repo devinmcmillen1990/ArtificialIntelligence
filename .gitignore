@@ -1,0 +1,49 @@
+# Python bytecode and packaging output
+__pycache__/
+*.py[cod]
+*.egg-info/
+.eggs/
+/build/
+/dist/
+
+# Virtual environments and local configuration
+.venv/
+venv/
+.conda/
+.env
+.env.*
+!.env.example
+!.env.sample
+!.env.template
+
+# Test, lint, type-check, and notebook caches
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+.pytype/
+.tox/
+.nox/
+.coverage
+.coverage.*
+/htmlcov/
+.ipynb_checkpoints/
+
+# Local datasets and generated experiment artifacts
+/data/
+/dataset/
+/datasets/
+/checkpoints/
+/outputs/
+/runs/
+/lightning_logs/
+/wandb/
+/mlruns/
+/mlartifacts/
+*.ckpt
+*.pt
+*.safetensors
+
+# Editor and OS metadata
+.idea/
+.DS_Store
+Thumbs.db
