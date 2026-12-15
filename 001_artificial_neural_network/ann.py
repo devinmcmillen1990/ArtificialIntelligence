@@ -113,3 +113,109 @@ if DEBUG:
 # Phase 2 - Building the ANN   #
 ################################
 
+    ########################
+    # Initializing the ANN
+    ########################
+
+if DEBUG: print(f'\nInitializing Artificial Nerual Network\n')
+
+ann = tf.keras.models.Sequential()
+
+    ###############################################
+    # Adding the Input Layer and 1st Hidden Layer
+    ###############################################
+
+if DEBUG: print(f'\nCreating Input Layer and First Hidden Layer with 6 Neurons and ReLU Activation.\n')
+
+# Hidden Layer 1 - 6 Neurons with Rectifier activation
+ann.add(tf.keras.layers.Dense(units=6, activation='relu'))
+
+    ###########################
+    # Adding 2nd Hidden Layer
+    ###########################
+
+if DEBUG: print(f'\nCreating Second Hidden Layer with 6 Neurons and ReLU Activation.\n')
+    
+# Hidden Layer 2 - 6 Neurons with Rectifier activation
+ann.add(tf.keras.layers.Dense(units=6, activation='relu'))
+
+    ########################
+    # Adding Output Layer
+    ########################
+
+if DEBUG: print(f'\nCreating Output Layer with 1 Neurons and Sigmoid Activation.\n')
+
+# Output Layer has 1 Neuron for the boolean Exit prediction with _ activation
+# Sigmoid will not only output the 1 or 0 for the output but also a probability that they will exit.
+ann.add(tf.keras.layers.Dense(units=1, activation='sigmoid'))
+
+################################
+# Phase 3 - Training the ANN   #
+################################
+
+    ###########################
+    # Compiling the ANN
+    ###########################
+
+if DEBUG: print('\nCompiling the ANN for binary classification with Adam.\n')
+
+# compile() configures training. fit() uses these settings to learn the weights.
+# Adam updates the weights to reduce the loss. It adapts each weight's update size
+# using recent gradients, which makes it a practical starting optimizer.
+# Binary cross-entropy fits this task because Exited is a 0/1 label and the sigmoid
+# predicts the probability of class 1. Confident wrong predictions get a larger loss.
+# Accuracy reports the fraction of correct class predictions at a 0.5 threshold.
+# The loss guides weight updates, while accuracy is a metric we can read as a percentage.
+ann.compile(optimizer='adam', loss='binary_crossentropy', metrics=['accuracy'])
+
+    ########################################
+    # Training the ANN on the Training Set
+    ########################################
+
+if DEBUG: print('\nTraining the ANN on the training set.\n')
+
+# x_train holds the input features, and y_train holds the matching Exited labels.
+# A batch of 32 rows contributes to one weight update. This is a common starting
+# size that lets the model update frequently while processing several rows at once.
+# One epoch is one pass through the training set. The course uses 100 passes as
+# a starting point. Longer training can overfit and hurt performance on unseen rows.
+# The loss and accuracy shown here are training metrics. The test rows are used later.
+ann.fit(x_train, y_train, batch_size=32, epochs=100)
+
+###############################################################
+# Phase 4 - Making the Predictions and Evaluating the Model   #
+###############################################################
+
+    ################################################
+    # Predicting the result of a single observation
+    ################################################
+
+'''
+Prediction for Customer:
+
+Geography: France
+Credit Score: 600
+Gender: Male
+Age: 40 years old
+Tenure: 3 Years
+Balance: $60,000
+Number of Products: 2
+Does the customer have a credit card? : Yes
+Is the customer an active member? : Yes
+Estimated Salary: $50,000
+
+Question: Should we say goodbye to the customer?
+'''
+# France was encoded to 1.0, 0.0, 0.0, so the first 3 rows are the Geographic encoding
+# Gender was encoded 1 for Male
+probability_of_exit = ann.predict(sc.transform([[1,0,0, 600, 1, 40, 3, 60000, 2, 1, 1, 50000]]))
+print(f'Probability Customer will Exit = {probability_of_exit}')
+if probability_of_exit > 0.5:
+    print('Customer will Exit')
+else:
+    print('Customer will NOT Exit')
+
+    ################################################
+    # Predicting Test Results
+    ################################################
+
